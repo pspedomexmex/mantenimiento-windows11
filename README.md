@@ -1,5 +1,10 @@
 # Mantenimiento y Seguridad para Windows 11
 
+[![PSScriptAnalyzer](https://github.com/pspedomexmex/mantenimiento-windows11/actions/workflows/powershell-lint.yml/badge.svg)](https://github.com/pspedomexmex/mantenimiento-windows11/actions/workflows/powershell-lint.yml)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](https://learn.microsoft.com/powershell/)
+[![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)](#requisitos)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Script de **PowerShell** para dar mantenimiento preventivo y revisión de seguridad a equipos con **Windows 11**, usando **únicamente herramientas nativas y firmadas de Windows** (sin software de terceros).
 
 Pensado para técnicos, administradores de sistemas y usuarios avanzados que quieren un chequeo rápido, repetible y auditable de su equipo.

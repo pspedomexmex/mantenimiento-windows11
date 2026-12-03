@@ -1,0 +1,31 @@
+name: PSScriptAnalyzer
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Analisis de PowerShell
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar PSScriptAnalyzer
+        shell: pwsh
+        run: Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Ejecutar PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          $resultados = Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1
+          if ($resultados) {
+              $resultados | Format-Table -AutoSize
+              Write-Host "::error::PSScriptAnalyzer encontro $($resultados.Count) problema(s)."
+              exit 1
+          }
+          Write-Host "Sin problemas detectados. Codigo limpio."

@@ -27,9 +27,9 @@ param(
 )
 
 # --- Auto-elevacion: si no corre como Admin, se relanza elevado -------------
-$esAdmin = ([Security.Principal.WindowsPrincipal]`
-    [Security.Principal.WindowsIdentity]::GetCurrent()`
-    ).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+$identidad = [Security.Principal.WindowsIdentity]::GetCurrent()
+$principal = New-Object Security.Principal.WindowsPrincipal($identidad)
+$esAdmin   = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 
 if (-not $esAdmin) {
     Write-Host "Elevando privilegios (Administrador)..." -ForegroundColor Yellow
