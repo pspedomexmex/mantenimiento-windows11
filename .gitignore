@@ -1,0 +1,8 @@
+# Logs generados por el script de mantenimiento
+Mantenimiento-Win11_*.txt
+
+# Archivos temporales / sistema
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
